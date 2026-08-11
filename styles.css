@@ -415,18 +415,29 @@ textarea[readonly] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 34px;
   width: 34px;
+  min-width: 34px;
+  min-height: 34px;
   height: 34px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fff;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 900;
   cursor: pointer;
+  padding: 0;
 }
 
-.ticket-select input {
-  width: 18px;
-  min-height: 18px;
-  padding: 0;
+.ticket-select.is-selected {
+  border-color: var(--accent);
+  background: #e8f2ff;
+}
+
+.ticket-select:hover,
+.ticket-select.is-selected:hover {
+  background: #dcecff;
 }
 
 .directory-list {

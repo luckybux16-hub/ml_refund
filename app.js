@@ -1236,9 +1236,11 @@ function currentPagedTickets() {
   return tickets.slice(start, start + TICKETS_PER_PAGE);
 }
 
-function togglePaymentTicket(id, checked) {
-  if (checked) selectedPaymentTicketIds.add(id);
-  else selectedPaymentTicketIds.delete(id);
+function togglePaymentTicket(id, event) {
+  event?.preventDefault();
+  event?.stopPropagation();
+  if (selectedPaymentTicketIds.has(id)) selectedPaymentTicketIds.delete(id);
+  else selectedPaymentTicketIds.add(id);
   refreshTicketList();
 }
 
@@ -1321,13 +1323,13 @@ async function exportMonobankPayments() {
   ];
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "payments");
-  XLSX.writeFile(workbook, `monobank-payments-${todayKey()}.xlsx`);
   try {
     await markTicketsMonobankExported(tickets);
+    XLSX.writeFile(workbook, `monobank-payments-${todayKey()}.xlsx`);
     showToast("Файл створено");
     refreshTicketList();
   } catch (error) {
-    alert(`Файл скачано, але CRM не змогла зберегти позначку реєстру. Спробуйте оновити сторінку або скачати реєстр ще раз.\n\n${error.message || ""}`);
+    alert(`CRM не змогла зберегти позначку реєстру, тому файл не скачано. Спробуйте оновити сторінку і повторити експорт.\n\n${error.message || ""}`);
   }
 }
 
@@ -1410,9 +1412,9 @@ function renderTicketCard(ticket) {
     <article class="ticket-card" onclick="setPage('ticket','${ticket.id}')">
       <div class="ticket-top">
         ${selectable ? `
-          <label class="ticket-select" onclick="event.stopPropagation()">
-            <input type="checkbox" ${selected ? "checked" : ""} onchange="togglePaymentTicket('${ticket.id}', this.checked)" />
-          </label>
+          <button type="button" class="ticket-select ${selected ? "is-selected" : ""}" onclick="togglePaymentTicket('${ticket.id}', event)" aria-label="${selected ? "Зняти вибір" : "Обрати заявку"}">
+            ${selected ? "✓" : ""}
+          </button>
         ` : ""}
         <div class="ticket-main">
           <div class="ticket-title">${ticket.crmId || "Чернетка"} · ${orderNumberLabel(ticket)}</div>
