@@ -1115,6 +1115,7 @@ function renderArchive(user) {
         <button class="ghost" onclick="toggleMine()">${view.mine ? "Усі доступні" : "Мої заявки"}</button>
         <select onchange="setFilter('fop', this.value)">${option("", "ФОП")}${fopNames().map((fop) => option(fop, fop, view.filter.fop)).join("")}</select>
         <select onchange="setFilter('paymentMethod', this.value)">${paymentMethodFilterOptions()}</select>
+        <select onchange="setFilter('reason', this.value)">${reasonFilterOptions()}</select>
       </div>
     </section>
     <section class="section">
@@ -1396,6 +1397,14 @@ function paymentMethodFilterOptions() {
     option("", "Спосіб оплати", view.filter.paymentMethod),
     option(PAYMENT_FILTER_WITHOUT_SITE, "Все, крім оплати на сайті", view.filter.paymentMethod),
     ...PAYMENT_METHODS.map((method) => option(method, method, view.filter.paymentMethod)),
+  ].join("");
+}
+
+function reasonFilterOptions() {
+  const reasons = [...new Set([...(state.reasons || []), ...(state.preShipmentReasons || PRE_SHIPMENT_REASONS)])];
+  return [
+    option("", "Причина", view.filter.reason),
+    ...reasons.map((reason) => option(reason, reason, view.filter.reason)),
   ].join("");
 }
 
