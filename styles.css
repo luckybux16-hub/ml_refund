@@ -216,31 +216,6 @@ button.is-busy {
   padding: 22px;
 }
 
-.brand-lockup {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.brand-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 900;
-}
-
-.moow-chip {
-  background: #f27a1a;
-}
-
-.lexie-chip {
-  background: #111;
-}
-
 .login h1 {
   margin: 0 0 6px;
   font-size: 25px;

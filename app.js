@@ -907,10 +907,6 @@ function renderLogin() {
   app.innerHTML = `
     <div class="login-wrap">
       <form class="login" onsubmit="login(event)">
-        <div class="brand-lockup">
-          <span class="brand-chip moow-chip">MOOW</span>
-          <span class="brand-chip lexie-chip">LEXIE</span>
-        </div>
         <h1>CRM повернень та обмінів</h1>
         <p>Вхід для команди складу, офісу, керівника та бухгалтерії</p>
         <div class="field">
