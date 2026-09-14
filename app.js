@@ -422,15 +422,23 @@ async function loginWithSupabase(loginValue, passwordValue) {
   return upsertSessionUser(payload.currentUser);
 }
 
-async function loadRemoteData() {
+async function loadRemoteData(options = {}) {
   if (!authToken) return null;
+  const timeoutMs = options.timeoutMs || 12000;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch("/api/bootstrap", {
       headers: {
         Authorization: `Bearer ${authToken}`,
       },
+      signal: controller.signal,
     });
-    if (!response.ok) throw new Error("Failed to load remote data");
+    if (!response.ok) {
+      const error = new Error("Failed to load remote data");
+      error.status = response.status;
+      throw error;
+    }
     const payload = await response.json();
     applyRemotePayload(payload);
     setConnectionStatus("online");
@@ -438,6 +446,8 @@ async function loadRemoteData() {
   } catch (error) {
     setConnectionStatus("offline");
     throw error;
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
@@ -3267,22 +3277,26 @@ Object.assign(window, {
 });
 
 async function boot() {
+  applyViewFromHash();
   if (!allowLocalMode() && !isRemoteSession()) {
     clearSession();
     render();
     return;
   }
   if (isRemoteSession()) {
+    render();
     try {
-      await loadRemoteData();
+      await loadRemoteData({ timeoutMs: 8000 });
       const user = currentUser();
       if (user) await logLoginAttempt(user.login, true);
       if (user?.role === "admin") await loadRemoteData().catch(() => null);
     } catch (error) {
-      clearSession();
+      if (error.status === 401 || !currentUser()) clearSession();
     }
+    applyViewFromHash();
+    render();
+    return;
   }
-  applyViewFromHash();
   render();
 }
 
