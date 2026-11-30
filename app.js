@@ -735,7 +735,7 @@ function applyFilters(ticket) {
   if (f.brand && ticket.brand !== f.brand) return false;
   if (f.status && ticket.status !== f.status) return false;
   if (f.type && ticket.type !== f.type) return false;
-  if (f.fop && ticket.managerFop !== f.fop && ticket.warehouseFop !== f.fop) return false;
+  if (f.fop && ticket.managerFop !== f.fop) return false;
   if (f.paymentMethod === PAYMENT_FILTER_WITHOUT_SITE && !PAYMENT_METHODS_WITHOUT_SITE.includes(ticket.paymentMethod)) return false;
   if (f.paymentMethod && f.paymentMethod !== PAYMENT_FILTER_WITHOUT_SITE && ticket.paymentMethod !== f.paymentMethod) return false;
   if (f.overdue && !isOverdueTicket(ticket)) return false;
